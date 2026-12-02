@@ -1,0 +1,58 @@
+sqlserver (22.12.5)
+Instance ID: sqlserver:5acc619b1d9a2cd6 [ERROR]
+Total Runs: 5
+Metric Samples: 0, Total: 0
+Events: 0, Total: 0
+Service Checks: 1, Total: 5
+Average Execution Time : 20.146s
+Last Execution Date : 2026-04-08 17:44:31.925 UTC (1775670271925)
+Last Successful Execution Date : Never
+Metadata:
+config.source: C:\ProgramData\Datadog\conf.d\sqlserver.d\conf.yaml[0]
+Error: Unable to connect to SQL Server, see https://docs.datadoghq.com/database_monitoring/setup_sql_server/troubleshooting#tcp-connection-error for more details on how to debug this issue. TCP-connection(ERROR: None), Exception: OperationalError('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.\r\n (258) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (258)') code=tcp-connection-error connection_host=10.171.0.18,1433 connector=odbc database=mulesofttrackingreg driver=ODBC Driver 17 for SQL Server host=10.171.0.18,1433
+Traceback (most recent call last):
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\site-packages\datadog_checks\base\checks\base.py", line 1299, in run
+      self.run_check_initializations()
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\site-packages\datadog_checks\base\checks\base.py", line 1343, in run_check_initializations
+      initialization()
+      ~~~~~~~~~~~~~~^^
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\site-packages\datadog_checks\sqlserver\sqlserver.py", line 415, in load_static_information
+      with self.connection.open_managed_default_connection():
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\contextlib.py", line 141, in __enter__
+      return next(self.gen)
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\site-packages\datadog_checks\sqlserver\connection.py", line 230, in open_managed_default_connection
+      with self._open_managed_db_connections(self.DEFAULT_DB_KEY, key_prefix=key_prefix):
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\contextlib.py", line 141, in __enter__
+      return next(self.gen)
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\site-packages\datadog_checks\sqlserver\connection.py", line 235, in _open_managed_db_connections
+      self.open_db_connections(db_key, db_name, key_prefix=key_prefix)
+      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   File "C:\Program Files\Datadog\Datadog Agent\embedded3\Lib\site-packages\datadog_checks\sqlserver\connection.py", line 316, in open_db_connections
+      raise SQLConnectionError(check_err_message) from None
+datadog_checks.sqlserver.connection_errors.SQLConnectionError: Unable to connect to SQL Server, see https://docs.datadoghq.com/database_monitoring/setup_sql_server/troubleshooting#tcp-connection-error for more details on how to debug this issue. TCP-connection(ERROR: None), Exception: OperationalError('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]TCP Provider: The wait operation timed out.\r\n (258) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (258)')
+code=tcp-connection-error connection_host=10.171.0.18,1433 connector=odbc database=mulesofttrackingreg driver=ODBC Driver 17 for SQL Server host=10.171.0.18,1433
+Instance ID: sqlserver:8a1d433e4ad25540 [OK]
+Total Runs: 11
+Metric Samples: 66, Total: 738
+Events: 0, Total: 0
+Database Monitoring Metadata Samples: Last Run: 1, Total: 1
+Service Checks: 1, Total: 13
+Average Execution Time : 266ms
+Last Execution Date : 2026-04-08 17:44:41.043 UTC (1775670281043)
+Last Successful Execution Date : 2026-04-08 17:44:41 UTC (1775670281000)
+Metadata:
+config.source: C:\ProgramData\Datadog\conf.d\sqlserver.d\conf.yaml[2]
+Instance ID: sqlserver:ee4246eec1164dd1 [OK]
+Total Runs: 11
+Metric Samples: 66, Total: 738
+Events: 0, Total: 0
+Database Monitoring Metadata Samples: Last Run: 1, Total: 1
+Service Checks: 1, Total: 13
+Average Execution Time : 365ms
+Last Execution Date : 2026-04-08 17:44:34.086 UTC (1775670274086)
+Last Successful Execution Date : 2026-04-08 17:44:34 UTC (1775670274000)
+Metadata:
+config.source: C:\ProgramData\Datadog\conf.d\sqlserver.d\conf.yaml[1]
